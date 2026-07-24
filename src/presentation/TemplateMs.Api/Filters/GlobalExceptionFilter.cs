@@ -38,7 +38,7 @@ public sealed class GlobalExceptionFilter : IExceptionHandler
         {
             ValidationException ve => (StatusCodes.Status400BadRequest, Titles.Validation,
                 (object)new { errors = ve.Errors, correlationId }),
-            OrderNotFoundException => (StatusCodes.Status404NotFound, Titles.NotFound,
+            NotFoundException => (StatusCodes.Status404NotFound, Titles.NotFound,
                 (object)new { correlationId }),
             DomainException => (StatusCodes.Status422UnprocessableEntity, Titles.Domain,
                 (object)new { correlationId }),
